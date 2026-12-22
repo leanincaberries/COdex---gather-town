@@ -1,0 +1,5 @@
+The Pantheon model
+All textures are painted by tex.py, except desktop.jpg, which is shared with the reading room. No photograph is used in them.
+Colours and wall panels follow Giovanni Paolo Panini, 'Interior of the Pantheon, Rome', about 1734 (public domain, via Wikimedia Commons).
+Proportions were also read from Library of Congress stereographs of about 1890-1906 (1s28805 to 1s28813) and a photo of the porch on Wikimedia Commons ('Pantheon Rom 1 cropped').
+Approximate: cornice heights, recess and shrine widths, floor pattern, which statue stands where (the ancient statues are lost), marble of each shrine's columns.

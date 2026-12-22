@@ -1,0 +1,10 @@
+Texas State Capitol, Austin (Elijah E. Myers, 1882-1888). Model built by code in Blender 5.3.1; see build.py.
+
+Dimensions, floor design and seals: Historic American Buildings Survey, HABS TEX,227-AUST,13-, measured drawings, sheets 14, 18, 59, 66, 68, 69 and others.
+Library of Congress, Prints & Photographs Division. Public domain (work of the United States government).
+Portraits: cropped from HABS photograph 156213 (rotunda), same collection. Public domain.
+Colours were matched by eye against photographs by Carol M. Highsmith, Library of Congress (dedicated to the public domain). None of them is used in the model.
+Wood, screen and window textures: painted by code, from the St. Peter's kit in this project. All other textures: painted by code (tex.py, texfloor.py).
+
+Simplified or left out: the long wings and chambers, the legislative corridors beyond the first bay (closed by doors), the exact likeness of the statues and the
+individual portraits (a few portraits repeat). The colours of the seals are approximate: the drawings are in black ink.

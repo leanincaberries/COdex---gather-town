@@ -1,0 +1,14 @@
+node_modules/
+.practice/
+lab/runs/
+data/
+dist/
+dist-options/
+dist-office/
+*.db
+*.db-*
+*.sqlite*
+.env*
+*.pem
+*.key
+private-words.txt

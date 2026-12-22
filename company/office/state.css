@@ -1,0 +1,13 @@
+/* The colour of each state, the same on every view. The words are always there too, so colour is never the only sign. */
+:root{--s-you:#e5484d;--s-trouble:#f2994a;--s-busy:#e2b659;--s-waiting:#8fb4e8;--s-resting:#a79c91;--s-idle:transparent;--s-unknown:#d9d0c5}
+[data-tone=you]{--s:var(--s-you)}[data-tone=trouble]{--s:var(--s-trouble)}[data-tone=busy]{--s:var(--s-busy)}[data-tone=waiting]{--s:var(--s-waiting)}[data-tone=resting]{--s:var(--s-resting)}[data-tone=idle]{--s:var(--s-idle)}[data-tone=unknown]{--s:var(--s-unknown)}
+#signs .name[data-tone]{box-shadow:inset 0 -2px var(--s)}
+#signs .name i{font-style:normal;font-weight:700;margin-right:5px;color:var(--s)}
+#signs .name[data-tone=trouble]{background:#5a2f0ff2}#signs .name[data-tone=trouble] small{color:#ffcf9f}
+#signs .name[data-tone=resting]{opacity:.8}
+#signs .name[data-tone=you] i{color:#fff}
+#signs[data-mode=room] .name[data-tone=trouble] small{display:block}#signs[data-mode=room] .name[data-tone=trouble]{z-index:1}
+#signs .at[data-tone] .face{box-shadow:0 0 0 2px var(--s)}#signs .faces [data-tone] .face{box-shadow:0 0 0 2px var(--s)}
+#signs .at[data-tone=trouble] small{color:#ffcf9f}
+@media(max-width:899px){#signs[data-mode=room] .name[data-tone=trouble] small{display:none}}
+#signs .name::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:var(--up,0);background:#fff9}

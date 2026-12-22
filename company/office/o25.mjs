@@ -1,0 +1,14 @@
+// Team, 2D map and 3D office:  node o25.mjs desk|phone
+import {start} from './o1.mjs';process.env.V='team';const ph=process.argv[2]==='phone',s=await start(...(ph?[390,780]:[1440,900])),{p}=s,n=ph?'mp':'md';const w=t=>p.waitForTimeout(t),now=()=>p.evaluate(()=>[document.body.dataset.view,document.body.dataset.flat,window.__grand?.state.view,...['team','map','office'].map(k=>document.getElementById('to-'+k).getAttribute('aria-pressed'))].join());
+const first=await p.evaluate(()=>document.body.dataset.start==='office'?'follow':'overview');
+const step=async(m,f)=>{try{const r=await f();console.log(r===false?'FAIL':'ok  ',m,r===true||r===undefined?'':r)}catch(e){console.log('FAIL',m,e.message.slice(0,250));}};const shot=async k=>{await p.evaluate(()=>{__grand.pause(true);__grand.step(.03,false);__grand.step(.001)});await w(200);await p.screenshot({path:`/tmp/t/${n}-${k}.png`});await p.evaluate(()=>__grand.pause(false))};
+const until=async v=>{for(let i=0;i<120;i++){if(await now()===v)return true;await w(250)}return 'BAD '+await now()},is=async v=>{const r=await until(v);if(r!==true)throw new Error(r);return true};
+await step('team to map',async()=>{await p.click('#to-map');await is('office,on,plan,false,true,false');await w(800);await shot('map');return !(await p.locator('#follow').isVisible())});
+await step('map to 3D',async()=>{await p.click('#to-office');await is(`office,,${first},false,false,true`);await shot('3d');return await p.locator('#follow').isVisible()});
+await step('walk, then map, then team, then map',async()=>{await p.click('#follow');await p.click('#to-map');await is('office,on,plan,false,true,false');await p.click('#to-team');await is('team,,plan,true,false,false');await p.click('#to-map');return is('office,on,plan,false,true,false')});
+await step('someone on the map opens',async()=>{const b=p.locator('#signs .name').filter({hasText:'Ada'}).first();await b.click();await w(500);return /Chief of staff/.test(await p.textContent('#side'))});
+await step('team straight to 3D goes back to walking',async()=>{await p.click('#to-team');await p.click('#to-office');return is('office,,follow,false,false,true')});
+for(const k of ['eyes','overview','follow'])await step('map and back keeps '+k,async()=>{await p.click('#'+k);await p.click('#to-map');await is('office,on,plan,false,true,false');await p.click('#to-office');return is(`office,,${k},false,false,true`)});
+await step('nothing off the screen',async()=>p.evaluate(()=>[...document.querySelectorAll('#bar button')].filter(b=>b.offsetParent).every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})));
+await step('map is remembered',async()=>{await p.click('#to-map');await is('office,on,plan,false,true,false');await p.reload();await p.waitForSelector('body.on');return is('office,on,plan,false,true,false')});
+console.log(s.errs);await s.b.close();

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Command office</title>
+<meta name="claude:search" content="One command screen for a company of AI employees: a live org chart of every department with its head, leads and team, and a 3D office in the Library of Congress reading room where every department has its own section of desks, with what needs a decision, a box to hand out work, and what is going on laid over it. Click someone to change their boss, model, tools and workflow, or talk to them. A menu opens goals, automations, meetings, tryouts, library, skills, files, performance, history, rules, budget and prices. Employees are simulated. Also called a virtual office, agent dashboard or mission control.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="command.css">
+<link rel="stylesheet" href="pages.css">
+</head><body data-view="team">
+<canvas id="view" tabindex="0" aria-label="Your office in 3D: the reading room of the Library of Congress, with a section of desks for every department. Walk with the arrow keys or WASD, drag to look around, press plus or minus to zoom."></canvas>
+<canvas id="plan" tabindex="0" hidden aria-label="Flat map of your office with everyone at their desks. Move with the arrow keys."></canvas>
+<div id="load" role="status">Opening your office</div>
+<div id="signs"></div>
+<nav id="menu" aria-label="Everything in your company"></nav>
+<main id="team" aria-label="Your departments and everyone in them"></main>
+<section id="page" class="sheet paper" aria-label="Company page"></section>
+<div id="note"></div>
+<section id="needs" class="paper" aria-label="Needs you"></section>
+<aside id="side" aria-label="What's going on"></aside>
+<div id="bar">
+  <div class="set" role="group" aria-label="Screen"><button id="to-team" aria-pressed="true">Team</button><button id="to-map" aria-pressed="false">2D map</button><button id="to-office" aria-pressed="false">3D office</button></div>
+  <div class="set office-only looks" role="group" aria-label="View"><button id="eyes" aria-pressed="false">Eyes</button><button id="follow" aria-pressed="true">Walk</button><button id="overview" aria-pressed="false">Overview</button><button id="flat" aria-pressed="false" hidden>Map</button></div>
+  <div class="set office-only zoom" role="group" aria-label="Zoom"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div>
+  <span class="office-only"><button id="roof" aria-pressed="false" hidden>Roof</button></span>
+</div>
+<div id="order"></div>
+<div id="tools"></div>
+<div id="over"></div>
+<div id="toast" role="status"></div>
+<datalist id="models"></datalist>
+<div id="top"></div>
+<div hidden><div id="title"><p id="help"></p></div><aside id="card"></aside><select id="goto" aria-label="Go to"><option value="">Go to</option></select></div>
+<template id="credits"><p>U.S. Capitol: photographs by the Architect of the Capitol.</p><p>Texas State Capitol: Historic American Buildings Survey, Library of Congress.</p><p>Kentucky State Capitol: murals by T. Gilbert White, about 1910, from a photo by <a href="https://commons.wikimedia.org/wiki/File:Frankfort_-_Kentucky_State_Capitol_-_20220601082544.jpg">Riis2602</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped and colour corrected) and a photo by Daderot (CC0).</p><p>Pantheon: painted by code, with colours after G. P. Panini's view of the interior, about 1734 (public domain).</p></template>
+<!-- practice -->
+<script type="module" src="command.js"></script>
+<script type="module" src="map.js"></script>
+</body></html>

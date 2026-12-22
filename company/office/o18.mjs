@@ -1,0 +1,4 @@
+import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1440,height:900}}),errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(60000);
+await p.goto('http://127.0.0.1:4711/');await p.waitForFunction(()=>window.__grand&&document.querySelector('#signs').dataset.mode);await p.evaluate(()=>{__grand.pause();for(let i=0;i<60;i++)__grand.step(1/30,false);__grand.step(.001)});await p.waitForTimeout(300);
+const v=()=>p.evaluate(()=>[document.body.dataset.view,__grand.state.view].join());console.log(await v());await p.click('#side .head');await p.click('#menu .folded');await p.waitForTimeout(200);console.log('after folding',await v());await p.screenshot({path:'/tmp/t/o-s.png'});console.log(errs);await b.close();

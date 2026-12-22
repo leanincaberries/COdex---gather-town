@@ -1,0 +1,2 @@
+import http from 'http';import fs from 'fs';const T={html:'text/html',js:'text/javascript',css:'text/css',glb:'model/gltf-binary'};
+http.createServer((q,r)=>{const f='/root/co/out'+(q.url.split('?')[0]==='/'?'/index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':T[f.split('.').pop()]||'text/plain'});fs.createReadStream(f).pipe(r);}).listen(4710);

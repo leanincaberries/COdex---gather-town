@@ -1,0 +1,6 @@
+{
+  "id": "bakery-ordering-1",
+  "title": "Recommend an online ordering service for the bakery",
+  "brief": "Fern & Rye is a small bakery choosing between three online ordering services: Orderly, Breadline and Plum. Everything known is in seven library pages whose titles start with \"Ordering\". Read all seven. Documents have dates, and a later one can change an earlier one.\n\nWrite a memo to the owner of at most 500 words. Say which one to choose and why, what each would cost in the first year with the working shown, which must-haves each one fails, the date by which the owner has to act, and what the documents leave uncertain. Use only what is in the documents. Put the whole memo in your final report.",
+  "doneWhen": "The memo names one service, gives a first-year cost for all three with the working, covers every must-have, gives a date to act by, and lists what is unknown."
+}

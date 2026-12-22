@@ -1,0 +1,13 @@
+{
+  "about": "A manager splits the job between a researcher and a writer, then combines it. Nobody checks the work.",
+  "give": "Ada",
+  "people": [
+    { "name": "Ada", "role": "chief", "mustAssign": true, "workflow": [
+      { "do": "Before doing any of the job yourself, split it into pieces with propose_plan. Give everyone who reports to you at least one real piece that suits their role, with a full brief and a clear done-when. Then end your turn." },
+      { "do": "Read each report against what you asked for. Send back anything that falls short with request_changes, saying what to fix." },
+      { "do": "Combine the reports into the finished result. Settle any differences between them, and don't do their pieces over again." }
+    ] },
+    { "name": "Rosalind", "role": "researcher", "reportsTo": "Ada" },
+    { "name": "Toni", "role": "writer", "reportsTo": "Ada" }
+  ]
+}

@@ -1,0 +1,10 @@
+import {start} from './o1.mjs';const s=await start(1440,900),{p,shot,api,step}=s;const w=t=>p.waitForTimeout(t),chk=(c,m)=>console.log(c?'ok  ':'FAIL',m);const co=()=>api('GET','/company');
+try{await w(1500);await shot('k0');
+await p.click('.name:has-text("Ada")');await w(400);chk(await p.$eval('#side h2',e=>e.textContent)==='Ada','click a person');await p.click('text=Go to desk');await shot('k1');await p.click('.back button');
+await p.click('#overview');await step(2);await w(300);
+const at=await p.evaluate(async()=>{const {seats}=await import('/org.js');const B=await import('/building.js');const q=seats.find(q=>q.space.key==='library-4'&&!q.who&&q.rank==='lead');const v=new B.THREE.Vector3(q.x+Math.sin(q.rot)*.86,.6,q.z+Math.cos(q.rot)*.86).project(B.camera);return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,q.space.key]});
+await p.mouse.click(at[0],at[1]);await w(400);chk(/Add an agent/.test(await p.$eval('#side h2',e=>e.textContent).catch(()=>'')),'click an empty desk');const dep=await p.$eval('#quick-dep',e=>e.selectedOptions[0].text);console.log('    department',dep);
+await p.fill('#quick-name','Nora');await p.click('.roles button >> nth=0');await w(1200);chk((await co()).employees.some(e=>e.name==='Nora'),'hired');
+await p.click('.part.empty button >> nth=0');await p.fill('#new-section','Legal');await p.click('#side .reply button');await w(700);chk((await co()).departments.some(d=>d.name==='Legal'&&/^library/.test(d.building)),'section becomes a department');
+await p.fill('#order input','Buy flowers');await p.click('#order .yes');await w(900);chk((await co()).assignments.some(a=>a.title==='Buy flowers'),'give');await p.click('#flat');await step(1);await shot('k2');await p.evaluate(()=>__grand.goTo('library-1'));
+}catch(e){console.log('FAIL',e.message.slice(0,300));await p.screenshot({path:'/tmp/t/o-k-fail.png'})}console.log(s.errs);await s.b.close();

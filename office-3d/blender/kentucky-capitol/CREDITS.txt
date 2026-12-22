@@ -1,0 +1,8 @@
+Kentucky State Capitol model: sources
+Nave murals: T. Gilbert White, about 1910 (murals out of copyright), cropped and colour corrected from two Wikimedia Commons photos:
+  "Frankfort - Kentucky State Capitol - 20220601082544.jpg" by Riis2602, CC BY-SA 4.0 (attribution and share-alike apply)
+  "Kentucky State Capitol - DSC09161.JPG" by Daderot, CC0
+Pendentive pictures: new stand-ins painted by tex.py on the real themes (Nature, Industry, Culture, Civitas). The real murals (EverGreene, 2010) are in copyright and were not copied.
+Everything else is painted by tex.py. Photos by Daderot, Riis2602 and Carol M. Highsmith (Library of Congress) were used only to compare.
+Measurements: Kentucky's New State Capitol (1910): rotunda 57 ft, dome 212 ft, block 80 ft, pediment 74 ft, portico columns 27 ft 10 in.
+Build: go.sh, then quantize.mjs. File paths are relative to the folders src, tex, out, ref.

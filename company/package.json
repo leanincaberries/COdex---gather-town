@@ -1,0 +1,23 @@
+{
+  "name": "company",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A virtual company of Hermes agents: departments, reporting lines, assignments, approvals and limits.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "check": "node src/main.ts check",
+    "test": "node --test --test-force-exit test/*.test.ts",
+    "typecheck": "tsc",
+    "demo": "node demo/build.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "sql.js": "^1.13.0",
+    "typescript": "5.9"
+  }
+}
